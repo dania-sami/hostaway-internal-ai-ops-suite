@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Ops Console</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<h1>Internal AI Operations Console</h1>
+
+<h2>Add Lead</h2>
+<form method="POST" action="/add_lead">
+    <input name="name" placeholder="Name" required>
+    <input name="company" placeholder="Company" required>
+    <input name="summary" placeholder="Summary" required>
+    <button>Add</button>
+</form>
+
+<h2>Leads</h2>
+<ul>
+{% for l in leads %}
+<li>{{l.name}} - {{l.company}} - {{l.priority}}</li>
+{% endfor %}
+</ul>
+
+<h2>Add Message</h2>
+<form method="POST" action="/add_message">
+    <input name="name" placeholder="Name" required>
+    <input name="message" placeholder="Message" required>
+    <button>Add</button>
+</form>
+
+<h2>Messages</h2>
+<ul>
+{% for m in messages %}
+<li>{{m.name}} - {{m.category}}</li>
+{% endfor %}
+</ul>
+
+</body>
+</html>
